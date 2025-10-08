@@ -219,11 +219,11 @@
             <div class="setting-group">
                 <label for="foodStyle">Food Style:</label>
                 <select id="foodStyle">
-                    <option value="apple">Apple</option>
-                    <option value="cherry">Cherry</option>
-                    <option value="banana">Banana</option>
-                    <option value="grape">Grape</option>
-                    <option value="pizza">Pizza</option>
+                    <option value="apple">🍎 Apple</option>
+                    <option value="cherry">🍒 Cherry</option>
+                    <option value="banana">🍌 Banana</option>
+                    <option value="grape">🍇 Grape</option>
+                    <option value="pizza">🍕 Pizza</option>
                 </select>
             </div>
             <div class="setting-group">
@@ -234,6 +234,17 @@
                     <option value="neon">Neon Blue</option>
                     <option value="sunset">Sunset Orange</option>
                     <option value="forest">Forest Green</option>
+                </select>
+            </div>
+            <div class="setting-group">
+                <label for="snakeColor">Snake Color:</label>
+                <select id="snakeColor">
+                    <option value="green">🟢 Green</option>
+                    <option value="blue">🔵 Blue</option>
+                    <option value="red">🔴 Red</option>
+                    <option value="purple">🟣 Purple</option>
+                    <option value="orange">🟠 Orange</option>
+                    <option value="cyan">🔷 Cyan</option>
                 </select>
             </div>
             <div class="controls">
@@ -272,6 +283,7 @@
         // Settings
         let foodStyle = 'apple';
         let bgStyle = 'dark';
+        let snakeColor = 'green';
 
         const foodEmojis = {
             apple: '🍎',
@@ -348,6 +360,15 @@
         }
 
         function drawSnake() {
+            const colorMap = {
+                green: {light: '#00ff00', dark: '#00cc00', body: '#009900'},
+                blue: {light: '#00bfff', dark: '#0080ff', body: '#0050cc'},
+                red: {light: '#ff6666', dark: '#cc0000', body: '#990000'},
+                purple: {light: '#da70d6', dark: '#8b008b', body: '#660066'},
+                orange: {light: '#ff8c00', dark: '#ff4500', body: '#cc3300'},
+                cyan: {light: '#00ffff', dark: '#00bfbf', body: '#008080'}
+            };
+            
             snake.forEach((segment, index) => {
                 const gradient = ctx.createLinearGradient(
                     segment.x * gridSize, 
@@ -356,12 +377,13 @@
                     segment.y * gridSize + gridSize
                 );
                 
+                const colors = colorMap[snakeColor];
                 if (index === 0) {
-                    gradient.addColorStop(0, '#00ff00');
-                    gradient.addColorStop(1, '#00cc00');
+                    gradient.addColorStop(0, colors.light);
+                    gradient.addColorStop(1, colors.dark);
                 } else {
-                    gradient.addColorStop(0, '#00cc00');
-                    gradient.addColorStop(1, '#009900');
+                    gradient.addColorStop(0, colors.dark);
+                    gradient.addColorStop(1, colors.body);
                 }
                 
                 ctx.fillStyle = gradient;
@@ -958,6 +980,7 @@
         function closeSettings() {
             foodStyle = document.getElementById('foodStyle').value;
             bgStyle = document.getElementById('bgStyle').value;
+            snakeColor = document.getElementById('snakeColor').value;
             document.getElementById('settingsModal').style.display = 'none';
         }
 
